@@ -1390,6 +1390,20 @@ footer.site a.foot-social-btn:hover,
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.media-box.media-box--img {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.media-box.media-box--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .value-card {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -2469,7 +2483,7 @@ h2.section-title.section-title-left::after {
 .lb-stage img {
   max-width: 100%;
   max-height: 60vh;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 12px;
 }
 
@@ -2807,7 +2821,7 @@ h2.section-title.section-title-left::after {
 .proj-banner img {
   width: 100%;
   max-height: 520px;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
   margin: 0 auto;
   border-radius: 16px;
@@ -2906,26 +2920,28 @@ h2.section-title.section-title-left::after {
 
 .showcase .sc-media {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 36px;
+  padding: 0;
   background: var(--bg-subtle);
 }
 
 .showcase .sc-media .frame {
   background: #ffffff;
   border-radius: 18px;
-  padding: 12px;
+  padding: 0;
   box-shadow: 0 16px 36px rgba(11, 15, 23, 0.08);
   width: 100%;
   border: 1px solid var(--line);
+  overflow: hidden;
 }
 
 .showcase .sc-media img {
   width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  border-radius: 12px;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border-radius: 0;
   display: block;
 }
 
