@@ -26,10 +26,14 @@
   --navy-light: #1f293d;
 
   /* Typography Contrast */
-  --ink: #0b0f17;              /* Deep High-Contrast Headings */
-  --ink-light: #374151;        /* Crisp Subheadings */
-  --muted: #64748b;            /* Readable Slate Body Text */
-  --muted-light: #94a3b8;      /* Secondary Meta Text */
+  --ink: #0b0f17;
+  /* Deep High-Contrast Headings */
+  --ink-light: #374151;
+  /* Crisp Subheadings */
+  --muted: #64748b;
+  /* Readable Slate Body Text */
+  --muted-light: #94a3b8;
+  /* Secondary Meta Text */
 
   /* 5% Accent: Electric Lime (#C6FF33) */
   --lime: #c6ff33;
@@ -121,7 +125,10 @@ section {
 }
 
 /* Typography */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: 'Plus Jakarta Sans', sans-serif;
   line-height: 1.15;
   color: var(--ink);
@@ -408,30 +415,38 @@ header.site {
     top: 10px;
     padding: 0 12px;
   }
+
   .nav {
     height: 58px;
     padding: 6px 8px 6px 16px;
   }
+
   .nav .logo {
     height: 38px;
   }
+
   .nav-links {
     display: none;
   }
+
   .nav-cta .btn-primary {
-    display: none; /* Hide 'Enquire Now' on mobile to match Screenshot 1 */
+    display: none;
+    /* Hide 'Enquire Now' on mobile to match Screenshot 1 */
   }
+
   .nav-wa-btn,
   .nav-cta .btn-ghost {
     width: 40px;
     height: 40px;
     min-width: 40px;
   }
+
   .nav-wa-btn svg,
   .nav-cta .btn-ghost svg {
     width: 22px;
     height: 22px;
   }
+
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -449,6 +464,7 @@ header.site {
     margin-left: 6px;
     transition: background 0.2s ease, transform 0.2s ease;
   }
+
   .menu-toggle:hover {
     background: #e2e8f0;
   }
@@ -461,26 +477,25 @@ header.site {
   position: relative;
   background-color: #0b0f17;
   background-image:
-    linear-gradient(90deg, 
-      rgba(11, 15, 23, 0.78) 0%, 
-      rgba(11, 15, 23, 0.58) 42%, 
-      rgba(11, 15, 23, 0.22) 75%, 
-      rgba(11, 15, 23, 0.35) 100%
-    ),
-    linear-gradient(180deg, 
-      rgba(11, 15, 23, 0.45) 0%, 
-      transparent 20%, 
-      transparent 65%, 
-      rgba(11, 15, 23, 0.65) 90%, 
-      #ffffff 100%
-    ),
+    linear-gradient(90deg,
+      rgba(11, 15, 23, 0.78) 0%,
+      rgba(11, 15, 23, 0.58) 42%,
+      rgba(11, 15, 23, 0.22) 75%,
+      rgba(11, 15, 23, 0.35) 100%),
+    linear-gradient(180deg,
+      rgba(11, 15, 23, 0.45) 0%,
+      transparent 20%,
+      transparent 65%,
+      rgba(11, 15, 23, 0.65) 90%,
+      #ffffff 100%),
     url('hero-bg.png');
   background-position: center 30%;
   background-size: cover;
   background-repeat: no-repeat;
   color: #ffffff;
   overflow: hidden;
-  padding-top: 110px; /* Room for floating pill navbar */
+  padding-top: 110px;
+  /* Room for floating pill navbar */
   padding-bottom: 50px;
 }
 
@@ -722,7 +737,7 @@ header.site {
   font-family: inherit;
 }
 
-.search-bar .field + .field {
+.search-bar .field+.field {
   border-left: 1px solid var(--line);
   padding-left: 18px;
 }
@@ -740,9 +755,17 @@ header.site {
   gap: 26px;
 }
 
-.grid-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 
 /* ==========================================================================
    CATEGORY CARDS ("What We Offer") — 60% WHITE / LIME ACCENT
@@ -1237,8 +1260,8 @@ footer.site a.foot-social-btn:hover,
   stroke: none;
 }
 
-.foot-social-btn svg path[d*="M16 8a6"] ~ rect,
-.foot-social-btn svg path[d*="M16 8a6"] ~ circle {
+.foot-social-btn svg path[d*="M16 8a6"]~rect,
+.foot-social-btn svg path[d*="M16 8a6"]~circle {
   fill: currentColor;
   stroke: none;
 }
@@ -1261,7 +1284,8 @@ footer.site a.foot-social-btn:hover,
     linear-gradient(145deg, #0b0f17 0%, #161f30 100%);
   color: #ffffff;
   text-align: center;
-  padding: 120px 0 80px; /* Room for floating pill navbar */
+  padding: 120px 0 80px;
+  /* Room for floating pill navbar */
   position: relative;
   overflow: hidden;
   border-bottom: 2px solid var(--violet);
@@ -1835,10 +1859,12 @@ footer.site a.foot-social-btn:hover,
     grid-template-columns: 1fr;
     padding: 28px 20px;
   }
+
   .founder-img-wrapper {
     max-width: 320px;
     margin: 0 auto;
   }
+
   .mv-grid {
     grid-template-columns: 1fr;
   }
@@ -2021,14 +2047,15 @@ h2.section-title.section-title-left::after {
   stroke: currentColor;
 }
 
-/* Override for shapes that must be filled (FB, YT, LinkedIn) */.social-circle-btn svg path[d*="M18 2h-3"],
+/* Override for shapes that must be filled (FB, YT, LinkedIn) */
+.social-circle-btn svg path[d*="M18 2h-3"],
 .social-circle-btn svg polygon {
   fill: currentColor;
   stroke: none;
 }
 
-.social-circle-btn svg path[d*="M16 8a6"] ~ rect,
-.social-circle-btn svg path[d*="M16 8a6"] ~ circle {
+.social-circle-btn svg path[d*="M16 8a6"]~rect,
+.social-circle-btn svg path[d*="M16 8a6"]~circle {
   fill: currentColor;
   stroke: none;
 }
@@ -2545,8 +2572,13 @@ h2.section-title.section-title-left::after {
   transform: translateY(-50%) scale(1.08);
 }
 
-.lb-prev { left: 24px; }
-.lb-next { right: 24px; }
+.lb-prev {
+  left: 24px;
+}
+
+.lb-next {
+  right: 24px;
+}
 
 /* ==========================================================================
    WHATSAPP FLOATING BUTTON (Disabled - present in navbar)
@@ -2906,6 +2938,78 @@ h2.section-title.section-title-left::after {
   box-shadow: var(--shadow-sm);
 }
 
+/* Projects Grid (3 cards in a row on laptops & large screens) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b0f17, #1c273d);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-card.terra {
+  background: linear-gradient(135deg, #131a29, #231b36);
+}
+
+.project-card-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-body {
+  padding: 24px 24px 28px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 1;
+}
+
+.project-card-body h2 {
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Showcase Cards */
 .showcase {
   display: grid;
@@ -2971,7 +3075,7 @@ h2.section-title.section-title-left::after {
   color: #ffffff;
   font-size: 40px;
   line-height: 1.08;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
   font-weight: 800;
 }
 
@@ -3141,25 +3245,21 @@ h2.section-title.section-title-left::after {
 .reel-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 15, 30, 0.78) 0%,
-    rgba(8, 15, 30, 0.1) 32%,
-    rgba(8, 15, 30, 0.15) 65%,
-    rgba(8, 15, 30, 0.85) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(8, 15, 30, 0.78) 0%,
+      rgba(8, 15, 30, 0.1) 32%,
+      rgba(8, 15, 30, 0.15) 65%,
+      rgba(8, 15, 30, 0.85) 100%);
   z-index: 2;
   transition: background 0.3s ease;
 }
 
 .reel:hover .reel-shade {
-  background: linear-gradient(
-    180deg,
-    rgba(8, 15, 30, 0.85) 0%,
-    rgba(8, 15, 30, 0.15) 32%,
-    rgba(8, 15, 30, 0.2) 65%,
-    rgba(8, 15, 30, 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(8, 15, 30, 0.85) 0%,
+      rgba(8, 15, 30, 0.15) 32%,
+      rgba(8, 15, 30, 0.2) 65%,
+      rgba(8, 15, 30, 0.9) 100%);
 }
 
 .reel-top {
@@ -3285,12 +3385,11 @@ h2.section-title.section-title-left::after {
 @media (max-width: 860px) {
   .hero {
     background-image:
-      linear-gradient(180deg, 
-        rgba(11, 15, 23, 0.85) 0%, 
-        rgba(11, 15, 23, 0.5) 40%, 
-        rgba(11, 15, 23, 0.78) 85%, 
-        #ffffff 100%
-      ),
+      linear-gradient(180deg,
+        rgba(11, 15, 23, 0.85) 0%,
+        rgba(11, 15, 23, 0.5) 40%,
+        rgba(11, 15, 23, 0.78) 85%,
+        #ffffff 100%),
       url('images/phone hero.png');
     background-position: center top;
     background-size: cover;
@@ -3306,16 +3405,16 @@ h2.section-title.section-title-left::after {
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
   }
-  
+
   .about-split {
     grid-template-columns: 1fr;
   }
-  
+
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  
+
   .foot-grid {
     grid-template-columns: 1fr 1fr;
     gap: 36px 20px;
@@ -3328,20 +3427,20 @@ h2.section-title.section-title-left::after {
   .foot-contact-col {
     grid-column: 1 / -1;
   }
-  
+
   .hero h1,
   .hero-split h1 {
     font-size: 38px;
   }
-  
+
   h2.section-title {
     font-size: 32px;
   }
-  
-  .search-bar .field + .field {
+
+  .search-bar .field+.field {
     border-left: none;
   }
-  
+
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -3442,6 +3541,7 @@ h2.section-title.section-title-left::after {
 }
 
 @media (max-width: 560px) {
+
   .grid-3,
   .grid-4,
   .grid-2 {
@@ -3550,15 +3650,19 @@ h2.section-title.section-title-left::after {
   .cat-grid {
     gap: 8px !important;
   }
+
   .cat-card {
     padding: 8px 8px 12px !important;
   }
+
   .cat-card .cat-img {
     height: 96px !important;
   }
+
   .cat-card h3 {
     font-size: 13.5px !important;
   }
+
   .cat-card p {
     font-size: 11px !important;
   }
@@ -3566,17 +3670,21 @@ h2.section-title.section-title-left::after {
   .reels-grid {
     gap: 8px !important;
   }
+
   .reel {
     padding: 8px !important;
     border-radius: 12px !important;
   }
+
   .reel-title {
     font-size: 11px !important;
   }
+
   .reel-play svg {
     width: 38px !important;
     height: 27px !important;
   }
+
   .reel-bot span {
     font-size: 9px !important;
     padding: 2px 6px !important;
@@ -3588,14 +3696,17 @@ h2.section-title.section-title-left::after {
   .why .grid-4 {
     gap: 20px;
   }
+
   .why .grid-4 .why-card {
     padding: 28px 20px;
   }
+
   .why .grid-4 .why-card h3 {
     font-size: 19px;
     margin-bottom: 8px;
     line-height: 1.25;
   }
+
   .why .grid-4 .why-card p {
     font-size: 13.5px;
     line-height: 1.55;
@@ -3632,8 +3743,15 @@ h2.section-title.section-title-left::after {
 }
 
 @keyframes bookingModalIn {
-  from { opacity: 0; transform: scale(0.94) translateY(16px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .booking-modal-close {
@@ -3734,9 +3852,11 @@ h2.section-title.section-title-left::after {
     padding: 32px 20px 24px;
     border-radius: 20px;
   }
+
   .booking-modal-heading {
     font-size: 24px;
   }
+
   .booking-field-row {
     flex-direction: column;
     gap: 18px;
