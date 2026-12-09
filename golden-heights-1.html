@@ -118,7 +118,7 @@
       <p class="section-sub">Survey Nos. 278/Part &amp; 281/Part · Aushapur Village, Ghatkesar Mandal,
         Medchal-Malkajgiri District.</p>
       <div class="layout-frame" style="max-width:820px;margin:0 auto"><img
-          src="images/golden-heights-1/heights-1Banner.png" alt="Golden Heights layout map"></div>
+          src="images/golden-heights-1/layout-map.jpg" alt="Golden Heights layout map"></div>
     </div>
   </section>
 
@@ -127,6 +127,8 @@
     <div class="container">
       <h2 class="section-title">Route Map</h2>
       <p class="section-sub">Find us at Aushapur, near Ghatkesar Town &amp; AIIMS Hospital, off Warangal Highway.</p>
+      <div class="layout-frame" style="max-width:820px;margin:0 auto 26px"><img
+          src="images/golden-heights-1/route-mao.jpg" alt="Golden Heights location route map"></div>
       <div class="map-embed"><iframe loading="lazy"
           src="https://www.google.com/maps?q=Aushapur+Ghatkesar+Telangana&output=embed"
           title="Golden Heights route map"></iframe></div>
@@ -234,6 +236,7 @@
           <a href="golden-heights-1.html">Golden Heights</a>
           <a href="golden-heights.html">Golden Heights II</a>
           <a href="Balaji-enclave.html">Balaji Enclave</a>
+          <a href="arowana.html">Arowana</a>
         </div>
         <div class="foot-contact-col">
           <h4>Get in Touch</h4>
@@ -256,28 +259,33 @@
       <h3 id="bookingModalTitle" class="booking-modal-heading">Book a Visit</h3>
       <p class="booking-modal-sub">Fill in your details and we'll confirm your slot shortly.</p>
       <form id="bookingForm" class="booking-form" onsubmit="submitBookingForm(event)">
-        <input type="hidden" id="bookingProjectName" name="project" value="">
-        <input type="hidden" id="bookingFormType" name="formType" value="">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" id="bookingProjectName" name="Project" value="Golden Heights">
+        <input type="hidden" id="bookingFormType" name="Form Type" value="">
+        <input type="hidden" id="bookingSource" name="Source" value="Golden Heights">
         <div class="booking-field">
           <label for="bookingName">Your Name</label>
-          <input type="text" id="bookingName" name="name" placeholder="Enter your full name" required>
+          <input type="text" id="bookingName" name="Name" placeholder="Enter your full name" required>
         </div>
         <div class="booking-field">
           <label for="bookingPhone">Phone Number</label>
-          <input type="tel" id="bookingPhone" name="phone" placeholder="+91 XXXXX XXXXX" pattern="[0-9+\-\s]{7,15}"
-            required>
+          <input type="tel" id="bookingPhone" name="Phone" placeholder="10-digit mobile number"
+            inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}"
+            title="Please enter a valid 10-digit mobile number"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required>
         </div>
         <div class="booking-field-row">
           <div class="booking-field">
             <label for="bookingDate">Preferred Date</label>
-            <input type="date" id="bookingDate" name="date" required>
+            <input type="date" id="bookingDate" name="Preferred Date" required>
           </div>
           <div class="booking-field">
             <label for="bookingTime">Preferred Time</label>
-            <input type="time" id="bookingTime" name="time" required>
+            <input type="time" id="bookingTime" name="Preferred Time" required>
           </div>
         </div>
-        <button type="submit" class="btn btn-accent booking-submit-btn">Confirm Booking</button>
+        <button type="submit" class="btn btn-accent booking-submit-btn" data-label="Confirm Booking">Confirm Booking</button>
+        <p class="form-error" style="display:none"></p>
       </form>
     </div>
   </div>
@@ -313,6 +321,10 @@
       document.getElementById('bookingModalTitle').textContent = type;
       document.getElementById('bookingProjectName').value = project;
       document.getElementById('bookingFormType').value = type;
+      var srcEl = document.getElementById('bookingSource');
+      if (srcEl) srcEl.value = project;
+      var errEl = document.querySelector('#bookingForm .form-error');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
       var modal = document.getElementById('bookingModal');
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
@@ -322,19 +334,76 @@
     function closeBookingModal() {
       document.getElementById('bookingModal').style.display = 'none';
       document.body.style.overflow = '';
-      document.getElementById('bookingForm').reset();
+      var form = document.getElementById('bookingForm');
+      form.reset();
+      var btn = form.querySelector('button[type=submit]');
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('is-sending');
+        btn.textContent = btn.getAttribute('data-label') || 'Confirm Booking';
+      }
+      var errEl = form.querySelector('.form-error');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
     }
     function submitBookingForm(e) {
       e.preventDefault();
-      var name = document.getElementById('bookingName').value.trim();
-      var phone = document.getElementById('bookingPhone').value.trim();
-      var date = document.getElementById('bookingDate').value;
-      var time = document.getElementById('bookingTime').value;
+      var form = document.getElementById('bookingForm');
+      if (form._honey && form._honey.value) return false;
+      var phoneEl = document.getElementById('bookingPhone');
+      phoneEl.value = phoneEl.value.replace(/[^0-9]/g, '').slice(0, 10);
+      if (!/^[0-9]{10}$/.test(phoneEl.value)) {
+        phoneEl.setCustomValidity('Please enter a valid 10-digit mobile number.');
+        phoneEl.reportValidity();
+        return false;
+      }
+      phoneEl.setCustomValidity('');
+      var btn = form.querySelector('button[type=submit]');
+      var errEl = form.querySelector('.form-error');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (btn) {
+        if (btn.disabled) return false;
+        btn.disabled = true;
+        btn.classList.add('is-sending');
+        btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
+      }
       var project = document.getElementById('bookingProjectName').value;
       var type = document.getElementById('bookingFormType').value;
-      var msg = encodeURIComponent('Hi! I\'d like to ' + type.toLowerCase() + ' for ' + project + '.\n\nName: ' + name + '\nPhone: ' + phone + '\nDate: ' + date + '\nTime: ' + time);
-      window.open('https://wa.me/918790532078?text=' + msg, '_blank', 'noopener');
-      closeBookingModal();
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (el.name && el.name.charAt(0) !== '_') data[el.name] = el.value;
+      });
+      data._subject = type + ' — ' + project + ' | RealtyLaunch';
+      data._template = 'table';
+      fetch('https://formsubmit.co/ajax/Realtylaunch2025@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (res) {
+          if (res && (res.success === true || res.success === 'true')) {
+            window.location.href = 'thanks.html';
+          } else {
+            throw new Error((res && res.message) || 'Submission failed');
+          }
+        })
+        .catch(function () {
+          if (errEl) {
+            errEl.textContent = 'Sorry, something went wrong. Please call us at +91 87905 32078 or try again.';
+            errEl.style.display = 'block';
+          } else {
+            alert('Sorry, something went wrong. Please call us at +91 87905 32078 or try again.');
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('is-sending');
+            btn.textContent = btn.getAttribute('data-label') || 'Confirm Booking';
+          }
+        });
+      return false;
     }
     document.getElementById('bookingModal').addEventListener('click', function (e) { if (e.target === this) closeBookingModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBookingModal(); });
