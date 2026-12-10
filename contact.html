@@ -281,10 +281,11 @@
   </footer>
 
   <script>
-    // Send form via FormSubmit (delivers to Realtylaunch2025@gmail.com)
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCcHSfoWYBLTDSReut-sVdcBF2WWp3BV3b_06m1hbYfagThX3mLi57sKNVe9qipPzx/exec';
+    // Send form via Google Apps Script (logs to Google Sheets + emails Realtylaunch2025@gmail.com)
     function sendForm(e, form) {
       e.preventDefault();
-      if (form._honey && form._honey.value) return false;
+      if (form._honey && form._honey.value.trim() !== '') return false;
       var phoneEl = form.querySelector('input[type="tel"]');
       if (phoneEl) {
         phoneEl.value = phoneEl.value.replace(/[^0-9]/g, '').slice(0, 10);
@@ -305,11 +306,10 @@
         btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
       }
       var data = {};
-      Array.prototype.forEach.call(form.elements, function (el) { if (el.name && el.name.charAt(0) !== '_') data[el.name] = el.value; });
-      data._subject = form.getAttribute('data-subject') || 'New website enquiry';
-      data._template = 'table';
-      data._autoresponse = form.getAttribute('data-autoresponse') || '';
-      fetch('https://formsubmit.co/ajax/Realtylaunch2025@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (el.name && el.name.charAt(0) !== '_') data[el.name] = typeof el.value === 'string' ? el.value.trim() : el.value;
+      });
+      fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
@@ -318,15 +318,16 @@
           if (res && (res.success === true || res.success === 'true')) {
             window.location.href = 'thanks.html';
           } else {
-            throw new Error((res && res.message) || 'Submission failed');
+            throw new Error((res && (res.error || res.message)) || 'Submission failed. Please try again.');
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          var msg = (err && err.message && err.message.indexOf('HTTP ') !== 0) ? err.message : 'Sorry, something went wrong. Please call us at +91 87905 32078 or try again.';
           if (errEl) {
-            errEl.textContent = 'Sorry, something went wrong. Please call us at +91 87905 32078 or try again.';
+            errEl.textContent = msg;
             errEl.style.display = 'block';
           } else {
-            alert('Sorry, something went wrong. Please call us at +91 87905 32078 or try again.');
+            alert(msg);
           }
           if (btn) {
             btn.disabled = false;

@@ -389,10 +389,11 @@
       if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
     }
 
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCcHSfoWYBLTDSReut-sVdcBF2WWp3BV3b_06m1hbYfagThX3mLi57sKNVe9qipPzx/exec';
     function submitBookingForm(e) {
       e.preventDefault();
       var form = document.getElementById('bookingForm');
-      if (form._honey && form._honey.value) return false;
+      if (form._honey && form._honey.value.trim() !== '') return false;
       var phoneEl = document.getElementById('bookingPhone');
       phoneEl.value = phoneEl.value.replace(/[^0-9]/g, '').slice(0, 10);
       if (!/^[0-9]{10}$/.test(phoneEl.value)) {
@@ -410,17 +411,13 @@
         btn.classList.add('is-sending');
         btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
       }
-      var project = document.getElementById('bookingProjectName').value;
-      var type = document.getElementById('bookingFormType').value;
       var data = {};
       Array.prototype.forEach.call(form.elements, function (el) {
-        if (el.name && el.name.charAt(0) !== '_') data[el.name] = el.value;
+        if (el.name && el.name.charAt(0) !== '_') data[el.name] = typeof el.value === 'string' ? el.value.trim() : el.value;
       });
-      data._subject = type + ' — ' + project + ' | RealtyLaunch';
-      data._template = 'table';
-      fetch('https://formsubmit.co/ajax/Realtylaunch2025@gmail.com', {
+      fetch(APPS_SCRIPT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data)
       })
         .then(function (r) {
@@ -431,15 +428,16 @@
           if (res && (res.success === true || res.success === 'true')) {
             window.location.href = 'thanks.html';
           } else {
-            throw new Error((res && res.message) || 'Submission failed');
+            throw new Error((res && (res.error || res.message)) || 'Submission failed. Please try again.');
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          var msg = (err && err.message && err.message.indexOf('HTTP ') !== 0) ? err.message : 'Sorry, something went wrong. Please call us at +91 87905 32078 or try again.';
           if (errEl) {
-            errEl.textContent = 'Sorry, something went wrong. Please call us at +91 87905 32078 or try again.';
+            errEl.textContent = msg;
             errEl.style.display = 'block';
           } else {
-            alert('Sorry, something went wrong. Please call us at +91 87905 32078 or try again.');
+            alert(msg);
           }
           if (btn) {
             btn.disabled = false;
